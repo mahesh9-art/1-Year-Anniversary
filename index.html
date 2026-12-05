@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>1 Year of Us ❤️ Mahesh & Khushbu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@300;400;600;700&family=Courier+Prime&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background Music -->
+    <audio id="bg-music" loop>
+        <source src="Aankhon Se Batana.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Velvet Rose-Gold Animated Background -->
+    <div class="velvet-bg">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+    <div id="petal-layer"></div>
+
+    <!-- Clickable Mini Music Player -->
+    <div class="music-player" id="music-widget" onclick="toggleMusic()" title="Play / Pause">
+        <div class="vinyl" id="vinyl-disc"></div>
+        <div class="track-info">
+            <span class="now-playing" id="music-status">Now Playing</span>
+            <span class="song-name">Aankhon Se Batana</span>
+        </div>
+        <div class="equalizer" id="music-eq">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <!-- Photo Zoom Lightbox -->
+    <div id="lightbox" onclick="closeLightbox()">
+        <span class="close-lb">&times;</span>
+        <img id="lightbox-img" src="" alt="Memory">
+        <p id="lightbox-caption"></p>
+    </div>
+
+    <!-- 0. SECRET ANNIVERSARY LOCK -->
+    <div id="screen-0" class="screen active">
+        <div class="glass-card vault-card">
+            <div class="heart-badge">💍</div>
+            <h2 class="serif-title">Our 1st Anniversary</h2>
+            <p class="sub-hint">Enter our special date</p>
+            <div class="passcode-container">
+                <input type="password" id="passcodeInput" placeholder="••••" maxlength="4" inputmode="numeric" autocomplete="off">
+                <button class="rose-btn" onclick="checkPasscode()">Unlock Our Story ✨</button>
+            </div>
+            <p id="error-msg">Wrong date! Hint: DDMM 😉</p>
+        </div>
+    </div>
+
+    <!-- 1. LIVE LOVE COUNTER -->
+    <div id="screen-1" class="screen">
+        <p class="eyebrow">SINCE 15 DECEMBER 2025</p>
+        <h1 class="fancy-title">365 Days of Us ❤️</h1>
+        <div class="counter-grid">
+            <div class="glass-card time-box">
+                <span id="c-days">365</span>
+                <label>Days</label>
+            </div>
+            <div class="glass-card time-box">
+                <span id="c-hours">00</span>
+                <label>Hours</label>
+            </div>
+            <div class="glass-card time-box">
+                <span id="c-mins">00</span>
+                <label>Minutes</label>
+            </div>
+            <div class="glass-card time-box">
+                <span id="c-secs">00</span>
+                <label>Seconds</label>
+            </div>
+        </div>
+        <p class="soft-quote">Every single second with you has been my favorite.</p>
+        <button class="rose-btn" onclick="goToScreen(2)">Our Journey ➔</button>
+    </div>
+
+    <!-- 2. OUR 1-YEAR TIMELINE -->
+    <div id="screen-2" class="screen">
+        <h2 class="fancy-title" style="margin-bottom: 18px;">Our 1-Year Timeline 💫</h2>
+        <div class="timeline-scroll">
+            <div class="timeline-item glass-card" onclick="this.classList.toggle('lit')">
+                <span class="t-date">15 Dec 2025</span>
+                <h3>The Beginning 💖</h3>
+                <p>The day "you and me" officially became "us". Best decision ever.</p>
+            </div>
+            <div class="timeline-item glass-card" onclick="this.classList.toggle('lit')">
+                <span class="t-date">First Few Months</span>
+                <h3>Endless Late-Night Talks 🌙</h3>
+                <p>Losing track of time just talking to you and smiling at my screen.</p>
+            </div>
+            <div class="timeline-item glass-card" onclick="this.classList.toggle('lit')">
+                <span class="t-date">Through Every High & Low</span>
+                <h3>Growing Stronger Together 🤍</h3>
+                <p>Even on tough days, knowing you're mine makes everything worth it.</p>
+            </div>
+            <div class="timeline-item glass-card" onclick="this.classList.toggle('lit')">
+                <span class="t-date">15 Dec 2026</span>
+                <h3>1 Year Down, Forever To Go 💍</h3>
+                <p>365 days of love, laughter, and memories—and we're just getting started.</p>
+            </div>
+        </div>
+        <button class="rose-btn" onclick="goToScreen(3)">Feel My Heartbeat ➔</button>
+    </div>
+
+    <!-- 3. HEART-BEAT SYNC (TOUCH & HOLD) -->
+    <div id="screen-3" class="screen">
+        <h2 class="fancy-title" style="margin-bottom: 8px;">Heartbeat Sync 💓</h2>
+        <p class="sub-hint" id="hb-instruction">Press & hold the heart to feel my heartbeat</p>
+
+        <div class="heart-sync-wrapper" id="heart-hold-btn">
+            <svg class="progress-ring" width="180" height="180">
+                <circle class="progress-ring-bg" cx="90" cy="90" r="80" />
+                <circle class="progress-ring-fill" id="hb-ring" cx="90" cy="90" r="80" />
+            </svg>
+            <div class="sync-heart" id="sync-heart">❤️</div>
+        </div>
+
+        <p id="hb-message" class="hb-secret-msg"></p>
+        <button class="rose-btn" id="hb-next-btn" style="display: none;" onclick="goToScreen(4)">Our 30 Memories ➔</button>
+    </div>
+
+    <!-- 4. 30-PHOTO MEMORY WALL -->
+    <div id="screen-4" class="screen">
+        <h2 class="fancy-title" style="font-size: 2.5rem; margin-bottom: 4px;">30 Reasons I Smile 📸</h2>
+        <p class="sub-hint" style="margin-bottom: 14px;">Tap any photo to zoom in</p>
+        <div class="gallery-wall" id="gallery-wall">
+            <!-- 30 Photos loaded dynamically by script.js -->
+        </div>
+        <button class="rose-btn" style="margin-top: 16px;" onclick="goToScreen(5)">Your Love Coupons ➔</button>
+    </div>
+
+    <!-- 5. LOVE COUPON BOOK -->
+    <div id="screen-5" class="screen">
+        <h2 class="fancy-title" style="margin-bottom: 6px;">Love Coupon Book 🎟️</h2>
+        <p class="sub-hint" style="margin-bottom: 20px;">Tap any coupon to claim it!</p>
+        <div class="coupon-grid">
+            <div class="coupon" onclick="claimCoupon(this)">
+                <div class="c-icon">🤗</div>
+                <h3>Unlimited Hugs</h3>
+                <p>Valid anytime, no expiry</p>
+                <span class="c-tag">TAP TO CLAIM</span>
+            </div>
+            <div class="coupon" onclick="claimCoupon(this)">
+                <div class="c-icon">🍿</div>
+                <h3>1 Movie Date</h3>
+                <p>Your choice of movie & snacks</p>
+                <span class="c-tag">TAP TO CLAIM</span>
+            </div>
+            <div class="coupon" onclick="claimCoupon(this)">
+                <div class="c-icon">🕊️</div>
+                <h3>Free Forgiveness</h3>
+                <p>Win any argument instantly</p>
+                <span class="c-tag">TAP TO CLAIM</span>
+            </div>
+            <div class="coupon" onclick="claimCoupon(this)">
+                <div class="c-icon">🌙</div>
+                <h3>Late Night Call</h3>
+                <p>Talk till we fall asleep</p>
+                <span class="c-tag">TAP TO CLAIM</span>
+            </div>
+        </div>
+        <button class="rose-btn" id="coupon-next-btn" onclick="goToScreen(6)">Open Secret Letter ➔</button>
+    </div>
+
+    <!-- 6. ENVELOPE & ANNIVERSARY LETTER -->
+    <div id="screen-6" class="screen">
+        <div id="envelope-stage" style="display: flex; flex-direction: column; align-items: center;">
+            <p class="eyebrow">FOR MY FAVORITE PERSON</p>
+            <h2 class="fancy-title" style="margin-bottom: 35px;">A Letter For You 💌</h2>
+            <div class="envelope-wrapper" onclick="openAnniversaryLetter()">
+                <div class="envelope-flap"></div>
+                <div class="wax-seal">M❤️K</div>
+            </div>
+            <p class="sub-hint" style="margin-top: 25px;">Tap the seal to read</p>
+        </div>
+
+        <div id="letter-stage" style="display: none; flex-direction: column; align-items: center; width: 100%;">
+            <div class="glass-card letter-box">
+                <span id="typewriter-text"></span><span class="cursor"></span>
+            </div>
+            <button class="rose-btn" id="letter-next-btn" style="display: none;" onclick="goToScreen(7)">Forever Promise ➔</button>
+        </div>
+    </div>
+
+    <!-- 7. FOREVER PROMISE LOCK -->
+    <div id="screen-7" class="screen">
+        <h2 class="fancy-title" style="margin-bottom: 10px;">Lock Our Forever 🔐</h2>
+        <p class="sub-hint" id="lock-hint" style="margin-bottom: 30px;">Tap the golden padlock to seal our promise</p>
+
+        <div class="padlock-container" id="promise-lock" onclick="lockForever()">
+            <div class="shackle" id="lock-shackle"></div>
+            <div class="lock-body">
+                <span class="lock-initials">M ❤️ K</span>
+                <span class="lock-date">15 • 12 • 2026</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. HEART-SHAPED FIREWORKS FINALE -->
+    <div id="screen-8" class="screen">
+        <canvas id="fireworksCanvas"></canvas>
+        <div class="finale-content" id="finale-msg">
+            <p class="eyebrow" style="letter-spacing: 4px;">15 DECEMBER 2026</p>
+            <h1 class="finale-title">Happy 1st Anniversary,<br>Khushbu ❤️</h1>
+            <p class="finale-sub">Here's to a lifetime more together ✨</p>
+        </div>
+        <button class="rose-btn" id="replay-btn" style="display: none; position: absolute; bottom: 35px; z-index: 30;" onclick="location.reload()">Relive Our Story ↺</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
